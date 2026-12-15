@@ -82,12 +82,12 @@
     { "name": "Copper Starter", "price": "$0.99", "coins": 32, "tag": "Introductory · once per account", "hours": "2+" },
     { "name": "Bronze", "price": "$4.99", "coins": 38, "tag": "Keep listening", "hours": "3+" },
     { "name": "Silver", "price": "$9.99", "coins": 86, "tag": "Our pick", "hours": "7+" },
-    { "name": "Gold", "price": "$19.99", "coins": 185, "tag": "Binger", "hours": "17+" },
-    { "name": "Platinum", "price": "$49.99", "coins": 500, "tag": "Best value", "hours": "46+" }
+    { "name": "Gold", "price": "$19.99", "coins": 185, "tag": "Binger", "hours": "16+" },
+    { "name": "Platinum", "price": "$49.99", "coins": 500, "tag": "Best value", "hours": "44+" }
   ],
   "coins_per_episode": 3,
   "episode3plus_measured": {
-    "_how": "ffprobe on every published series Episode 3+ final_mix.mp3 (126 files), Dec 15, 2026. Ledger Dec 14 says 137 episodes, 16.98 min; not reproduced. Hours lines kept as they were until Marc decides.",
+    "_how": "ffprobe on every published series Episode 3+ final_mix.mp3 (126 files), Dec 15, 2026. Marc approved this figure Dec 15 (ledger 137 / 16.98 withdrawn). Re-measure just before merge.",
     "episodes": 126,
     "avg_minutes": 16.02
   }

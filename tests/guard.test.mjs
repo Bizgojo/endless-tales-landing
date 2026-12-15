@@ -163,14 +163,20 @@ test('vercel.json: www keeps /, /stories and /assets; everything else still goes
   assert.equal(apex.destination, 'https://www.endless-tales.com/$1', 'endless-tales.com keeps going to www');
 });
 
-// Before merge (Marc, Dec 15): these must pass. Marked todo so the preview can build.
-test('Pack hours are true at the measured Episode 3+ average', { todo: 'Marc to decide: measured 16.02 min (126 eps) vs ledger 16.98 min (137 eps)' }, () => {
+test('Pack hours are true at the measured Episode 3+ average (Marc, Dec 15: 16.02 min)', () => {
   const avg = data.episode3plus_measured.avg_minutes;
+  assert.equal(avg, 16.02);
+  const home = read('index.html');
+  const want = { 'Copper Starter': '2+', Bronze: '3+', Silver: '7+', Gold: '16+', Platinum: '44+' };
   for (const p of data.packs) {
+    assert.equal(p.hours, want[p.name], p.name);
     const hours = Math.floor(p.coins / 3) * avg / 60;
     assert.ok(hours >= parseInt(p.hours, 10), `${p.name}: "${p.hours}" but ${hours.toFixed(2)} h`);
+    assert.ok(home.includes(`${p.hours} hours of story`), `${p.name} hours shown`);
   }
 });
+
+// Before merge: must pass. Marked todo until Marc confirms the address.
 
 test('Contact address is filled in', { todo: 'Marc will confirm the contact address' }, () => {
   for (const p of PAGES) assert.ok(!read(p).includes('CONTACT_EMAIL_TBD'), p);
