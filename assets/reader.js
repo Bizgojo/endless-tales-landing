@@ -39,7 +39,7 @@
       var tpl = document.getElementById('reader-keep-reading');
       var a = el('a', 'Keep reading in the app');
       a.className = 'btn';
-      a.href = tpl ? tpl.href : 'https://app.endless-tales.com/signup';
+      a.href = tpl ? tpl.href : 'https://app.endless-tales.com/signup?noc=1';
       end.appendChild(a);
     }
     flow.appendChild(end);

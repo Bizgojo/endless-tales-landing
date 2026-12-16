@@ -21,14 +21,19 @@ export function goLink(goCode, content, source = 'site') {
   return tagged('/go', { source, campaign: goCode, content, extra: { v: goCode } });
 }
 
+// LANDING-NOC-001 (Marc, Dec 16, 2026): every /signup link carries noc=1.
+// Without it the app's /signup shows the old card path ("Start Your Free
+// Trial", $9.99/mo); with it, "Start Listening Free ... No card needed".
+export const NOC = { noc: '1' };
+
 // Free sign-up (nav, sign-up box, pack cards, close).
 export function signupLink(content, campaign = 'site') {
-  return tagged('/signup', { campaign, content });
+  return tagged('/signup', { campaign, content, extra: { ...NOC } });
 }
 
 // Reader end: free sign-up that returns to that series in the app.
 export function readerSignupLink(goCode, seriesId, content = 'reader-end') {
-  return tagged('/signup', { campaign: goCode, content, extra: { returnTo: `/series/${seriesId}` } });
+  return tagged('/signup', { campaign: goCode, content, extra: { ...NOC, returnTo: `/series/${seriesId}` } });
 }
 
 export const html = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

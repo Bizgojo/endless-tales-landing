@@ -176,6 +176,44 @@ test('Pack hours are true at the measured Episode 3+ average (Marc, Dec 15: 16.0
   }
 });
 
+// LANDING-NOC-001 (Marc, Dec 16, 2026): app /signup without noc=1 is the old
+// card path ("Start Your Free Trial", $9.99/mo). Every sign-up link must carry
+// noc=1, keep its tags, and the reader-end link keeps its returnTo.
+test('Every app /signup link carries noc=1 (no card path)', () => {
+  const found = [];
+  const files = [...PAGES, ...readdirSync(join(ROOT, 'assets')).filter((f) => f.endsWith('.js')).map((f) => `assets/${f}`)];
+  for (const f of files) {
+    const src = read(f).replace(/&amp;/g, '&');
+    for (const m of src.matchAll(/https:\/\/app\.endless-tales\.com\/signup[^"'`\s<>)]*/g)) {
+      found.push(m[0]);
+      const u = new URL(m[0]);
+      assert.equal(u.searchParams.get('noc'), '1', `${f}: ${m[0]} has no noc=1`);
+      if (f.endsWith('.html')) {
+        assert.equal(u.searchParams.get('utm_medium'), 'organic', `${f}: ${m[0]} lost its tags`);
+        assert.ok(u.searchParams.get('utm_source') && u.searchParams.get('utm_campaign') && u.searchParams.get('utm_content'), `${f}: ${m[0]} lost its tags`);
+      }
+    }
+  }
+  // nav + sign-up box + 5 packs + close + reader end on the home page
+  const home = read('index.html').replace(/&amp;/g, '&');
+  assert.ok((home.match(/app\.endless-tales\.com\/signup\?/g) || []).length >= 9, 'home has all its sign-up links');
+  const keep = hrefs(read('index.html')).find((h) => h.tag.includes('reader-keep-reading'));
+  assert.ok(keep, 'reader keep-reading link exists');
+  const ku = new URL(keep.href);
+  assert.equal(ku.searchParams.get('noc'), '1');
+  assert.match(ku.searchParams.get('returnTo') || '', /^\/series\/[0-9a-f-]{36}$/, 'reader end keeps returnTo');
+  // Relative /signup links would dodge the check above: none allowed.
+  for (const p of PAGES) for (const h of hrefs(read(p))) {
+    if (/^\/signup\b/.test(h.href)) assert.fail(`${p}: relative /signup link ${h.href}`);
+  }
+  // Tag forwarding (assets/tags.js) may only replace utm_* keys, never noc.
+  const tags = read('assets/tags.js');
+  const keys = tags.match(/var KEYS = \[([^\]]+)\]/)[1];
+  assert.ok(!keys.includes('noc'), 'tags.js must not touch noc');
+  assert.ok(!/searchParams\.delete\((?!k\))/.test(tags), 'tags.js deletes only utm keys');
+  assert.ok(found.length >= 10, `found ${found.length} sign-up links`);
+});
+
 // Before merge: must pass. Marked todo until Marc confirms the address.
 
 test('Contact address is filled in', { todo: 'Marc will confirm the contact address' }, () => {
