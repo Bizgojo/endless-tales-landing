@@ -214,6 +214,22 @@ test('Every app /signup link carries noc=1 (no card path)', () => {
   assert.ok(found.length >= 10, `found ${found.length} sign-up links`);
 });
 
+// READER-LIKE-APP-001 (Marc, Dec 16, 2026): the reader moves like the app's
+// eBook reader: one vertical scroll (wheel, trackpad, swipe), no page arrows,
+// "N of M" counter pinned at the bottom.
+test('Reader scrolls like the app: no page turning, no arrows, "N of M" counter', () => {
+  const js = read('assets/reader.js');
+  const css = read('assets/site.css');
+  const home = read('index.html');
+  assert.ok(!/columnWidth|translateX|touchstart|data-prev|data-next/.test(js), 'no paged layout or swipe-to-turn code');
+  assert.ok(!/data-prev|data-next|Previous page|Next page/.test(home), 'no page arrows on the page');
+  assert.match(css, /\.reader-page\{[^}]*overflow-y:auto/, 'reader text scrolls vertically');
+  assert.ok(!/\.reader-page\{[^}]*overflow:hidden/.test(css), 'reader text is not clipped');
+  assert.match(js, /\(current\(\) \+ 1\) \+ ' of ' \+ total/, 'counter reads "N of M"');
+  assert.ok(!/'Page '/.test(js), 'no "Page N of M" wording');
+  assert.match(home, /<div class="reader-count"[^>]*><span data-page-label>/, 'counter pinned under the text');
+});
+
 // Before merge: must pass. Marked todo until Marc confirms the address.
 
 test('Contact address is filled in', { todo: 'Marc will confirm the contact address' }, () => {

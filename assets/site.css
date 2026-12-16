@@ -80,18 +80,27 @@ section{padding:56px 0}
 .reader-top .t{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px;line-height:1.2}
 .reader-top .s{font-size:14px}
 .reader-tools{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border);flex-wrap:wrap}
-.reader-tools button,.reader-nav button,.about-close{
+.reader-tools button,.about-close{
   min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;border:1px solid var(--border);
   background:var(--ink3);color:#fff;font:600 15px 'Inter',sans-serif;cursor:pointer;
 }
 .reader-tools button[aria-pressed="true"]{background:var(--ember);border-color:transparent}
 .reader-tools .spacer{flex:1}
-.reader-page{flex:1;overflow:hidden;position:relative;outline-offset:-3px;padding:16px 18px;font-family:Georgia,'Times New Roman',serif;line-height:1.6}
-.reader-page p{margin-bottom:.9em}
-.reader-page h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05em;margin-bottom:.6em}
-.reader-end{text-align:center;padding-top:10px}
+.reader-tools button:disabled{cursor:default;border-style:dashed}
+/* READER-LIKE-APP-001: one vertical scroll like the app's eBook reader. */
+.reader-body{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.reader-page{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;position:relative;outline-offset:-3px;padding:20px 22px 72px;font-family:Literata,Georgia,'Times New Roman',serif;font-size:17px;line-height:1.85}
+.reader-page p{margin:0 0 20px;text-indent:1.5em;letter-spacing:.01em}
+.reader-page .reader-label + h3 + p{text-indent:0}
+.reader-page .reader-chapter{padding:0}
+.reader-page .reader-chapter + .reader-chapter{margin-top:42px;padding-top:28px;border-top:1px solid var(--border)}
+.reader-label{font:900 11px 'Inter',sans-serif;color:var(--ember-soft);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.reader-page h3{font-family:inherit;font-size:1.3em;line-height:1.18;font-weight:700;margin:0 0 22px}
+.reader-count{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;justify-content:center;background:linear-gradient(to top,var(--ink2) 55%,transparent);pointer-events:none}
+.reader-count span{font:600 13px 'Inter',sans-serif;letter-spacing:.04em;color:#fff}
+.reader-end{text-align:center;padding:12px 0 8px}
+.reader-page .reader-end p{text-indent:0}
 .reader-end .btn{padding:12px 20px;font:700 16px 'Inter',sans-serif;margin-top:12px}
-.reader-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid var(--border);font-size:14px}
 .about{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:24px}
 .about.show{display:flex}
 .about-box{background:var(--ink2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:380px;width:100%}

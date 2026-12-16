@@ -158,11 +158,9 @@ ${featured.map((s) => storyCard(s, 'home-card')).join('\n')}
           <button type="button" data-bigger aria-label="Bigger text">A+</button>
           <button type="button" data-about-open>About the author</button>
         </div>
-        <div class="reader-page" tabindex="0" aria-live="polite"></div>
-        <div class="reader-nav">
-          <button type="button" data-prev aria-label="Previous page">←</button>
-          <span data-page-label>Loading…</span>
-          <button type="button" data-next aria-label="Next page">→</button>
+        <div class="reader-body">
+          <div class="reader-page" tabindex="0" aria-label="${html(widow.title)}, Episodes 1 and 2. Scroll to read."></div>
+          <div class="reader-count" aria-hidden="true"><span data-page-label>Loading…</span></div>
         </div>
       </div>
     </div>
