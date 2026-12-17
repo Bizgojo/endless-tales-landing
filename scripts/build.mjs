@@ -13,7 +13,7 @@ import { goLink, signupLink, readerSignupLink, html, APP } from './links.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(readFileSync(join(ROOT, 'data/series.json'), 'utf8'));
 const CHECK = process.argv.includes('--check');
-const CONTACT = 'CONTACT_EMAIL_TBD'; // Marc will confirm the address.
+const CONTACT = 'marc@endless-tales.com'; // Marc, Dec 17, 2026.
 
 // Option B (Marc, Dec 15): only series whose /go code is on Marc's live list.
 // Rule 4 (item 205) replaces this once cliffhanger_marked exists in the data.
@@ -66,7 +66,7 @@ function footer(extraScripts = '') {
       <a href="${APP}/signin">Sign in</a>
       <a href="${APP}/privacy">Privacy</a>
       <a href="${APP}/terms">Terms</a>
-      <a href="mailto:${CONTACT}" data-contact-placeholder>Contact</a>
+      <a href="mailto:${CONTACT}">Contact</a>
     </div>
   </div>
 </footer>

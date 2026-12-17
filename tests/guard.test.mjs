@@ -230,8 +230,12 @@ test('Reader scrolls like the app: no page turning, no arrows, "N of M" counter'
   assert.match(home, /<div class="reader-count"[^>]*><span data-page-label>/, 'counter pinned under the text');
 });
 
-// Before merge: must pass. Marked todo until Marc confirms the address.
-
-test('Contact address is filled in', { todo: 'Marc will confirm the contact address' }, () => {
-  for (const p of PAGES) assert.ok(!read(p).includes('CONTACT_EMAIL_TBD'), p);
+// CONTACT-001 (Marc, Dec 17, 2026): the contact address is marc@endless-tales.com.
+test('Contact address is marc@endless-tales.com on every page, no placeholder', () => {
+  for (const p of PAGES) {
+    const s = read(p);
+    assert.ok(!/CONTACT_EMAIL_TBD|data-contact-placeholder/.test(s), `${p}: placeholder left`);
+    const mails = hrefs(s).filter((h) => h.href.startsWith('mailto:')).map((h) => h.href);
+    assert.deepEqual(mails, ['mailto:marc@endless-tales.com'], `${p}: one Contact link to marc@endless-tales.com`);
+  }
 });
