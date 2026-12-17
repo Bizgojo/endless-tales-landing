@@ -1,0 +1,94 @@
+{
+  "_source": "Read-only export from the live database (stories + series tables), Dec 15, 2026, by coding session S3. Hooks are the approved ad hooks in drivetimetales lib/landing.ts (GO_HOOK_VARIANTS). Never put series-bible text (series.description) or author_style here.",
+  "_page_rule": "Option B (Marc, Dec 15, 2026): pages only for finished series whose /go code is on Marc's live list (lib/landing.ts GO_LIVE_VARIANTS). When item 205 cliffhanger marks exist, the export adds cliffhanger_marked per series and the rule switches to CANON-99 item 205 (Episode 1 has a marked line).",
+  "go_live_list": ["widow", "rise", "miami", "rerouted", "home"],
+  "series": [
+    {
+      "slug": "the-widow-who-watched",
+      "go": "widow",
+      "series_id": "78882d57-fd50-4095-99ab-0a577472eb9a",
+      "title": "The Widow Who Watched",
+      "genre": "Suspense",
+      "episodes_published": 7,
+      "author": "Sloane Prescott",
+      "narrator": "Sylvie Thorn",
+      "hook": "Declared dead, she hides at her own funeral to watch her husband.",
+      "cover": "https://vmyhlfeouzslixtkmddy.supabase.co/storage/v1/object/public/audio/asc3/3b4509ba-b4f3-4e21-a5e4-27b589ca307c/cover_1793921101304.jpg",
+      "ebook_episodes": 7,
+      "featured": true,
+      "reader": [
+        { "episode": 1, "title": "The Toast", "file": "data/reader/widow-ep1.txt", "md5": "0fd4746e85166939216d3489dfbcf75e" },
+        { "episode": 2, "title": "The Wine Glass", "file": "data/reader/widow-ep2.txt", "md5": "8f2b77daca360b63d6d24c160a3b9c10" }
+      ]
+    },
+    {
+      "slug": "second-rise",
+      "go": "rise",
+      "series_id": "d1f90c2a-44c2-4b3c-b489-fb10882490bd",
+      "title": "Second Rise",
+      "genre": "Romance",
+      "episodes_published": 7,
+      "author": "Elena Marsh",
+      "narrator": "Sage Wilder",
+      "hook": "Her ex buys her failing bakery, then orders a cake for his fiancée.",
+      "cover": "https://vmyhlfeouzslixtkmddy.supabase.co/storage/v1/object/public/audio/asc3/92587140-6371-4bed-875c-548fdbb9abc7/cover_1793993579328.jpg",
+      "ebook_episodes": 7,
+      "featured": true
+    },
+    {
+      "slug": "weekend-wife-in-miami",
+      "go": "miami",
+      "series_id": "d6af80a4-1ac9-48ae-8e7a-1fb71357e4ad",
+      "title": "Weekend Wife in Miami",
+      "genre": "Romance",
+      "episodes_published": 7,
+      "author": "Marina Vale",
+      "narrator": "Quinn Merritt",
+      "hook": "Triple pay to play her boss's wife for one weekend in Miami.",
+      "cover": "https://vmyhlfeouzslixtkmddy.supabase.co/storage/v1/object/public/audio/asc3/9d8f6c00-fbe1-4919-85bd-86a085f45e71/cover_1793993787719.jpg",
+      "ebook_episodes": 7,
+      "featured": true
+    },
+    {
+      "slug": "rerouted",
+      "go": "rerouted",
+      "series_id": "95b05c85-1910-4fcd-baa1-22bd993ad987",
+      "title": "Rerouted",
+      "genre": "Thriller",
+      "episodes_published": 7,
+      "author": "Jack Malone",
+      "narrator": "Evelyn Bales",
+      "hook": "A night driver's GPS starts speaking in his dead wife's voice.",
+      "cover": "https://vmyhlfeouzslixtkmddy.supabase.co/storage/v1/object/public/audio/asc3/9b2a779d-282e-48b0-867b-6315bfefe707/cover_1793993392970.jpg",
+      "ebook_episodes": 7,
+      "featured": false
+    },
+    {
+      "slug": "dont-go-home",
+      "go": "home",
+      "series_id": "d9afbf36-404f-48a9-9f16-49488638de72",
+      "title": "Don’t Go Home",
+      "genre": "Mystery",
+      "episodes_published": 7,
+      "author": "Declan Marsh",
+      "narrator": "Priya Lunden",
+      "hook": "A night nurse gets texts from her own number. Tonight: don't go home.",
+      "cover": "https://vmyhlfeouzslixtkmddy.supabase.co/storage/v1/object/public/audio/asc3/b189941d-0e1e-46d5-a42d-ede1600b325b/cover_1793923036374.jpg",
+      "ebook_episodes": 7,
+      "featured": false
+    }
+  ],
+  "packs": [
+    { "name": "Copper Starter", "price": "$0.99", "coins": 32, "tag": "Introductory · once per account", "hours": "2+" },
+    { "name": "Bronze", "price": "$4.99", "coins": 38, "tag": "Keep listening", "hours": "3+" },
+    { "name": "Silver", "price": "$9.99", "coins": 86, "tag": "Our pick", "hours": "7+" },
+    { "name": "Gold", "price": "$19.99", "coins": 185, "tag": "Binger", "hours": "16+" },
+    { "name": "Platinum", "price": "$49.99", "coins": 500, "tag": "Best value", "hours": "44+" }
+  ],
+  "coins_per_episode": 3,
+  "episode3plus_measured": {
+    "_how": "ffprobe on every published series Episode 3+ final_mix.mp3 (126 files), Dec 15, 2026. Marc approved this figure Dec 15 (ledger 137 / 16.98 withdrawn). Re-measure just before merge.",
+    "episodes": 126,
+    "avg_minutes": 16.02
+  }
+}
