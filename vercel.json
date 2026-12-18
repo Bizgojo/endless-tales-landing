@@ -18,6 +18,96 @@
       "permanent": true
     },
     {
+      "source": "/p/widow-e1-tt-v1",
+      "destination": "https://app.endless-tales.com/go?v=widow&utm_source=tiktok&utm_medium=organic&utm_campaign=organic-widow&utm_content=widow-e1-tt-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/widow-e1-ig-v1",
+      "destination": "https://app.endless-tales.com/go?v=widow&utm_source=instagram&utm_medium=organic&utm_campaign=organic-widow&utm_content=widow-e1-ig-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/widow-e1-yt-v1",
+      "destination": "https://app.endless-tales.com/go?v=widow&utm_source=youtube&utm_medium=organic&utm_campaign=organic-widow&utm_content=widow-e1-yt-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/rise-e1-tt-v1",
+      "destination": "https://app.endless-tales.com/go?v=rise&utm_source=tiktok&utm_medium=organic&utm_campaign=organic-rise&utm_content=rise-e1-tt-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/rise-e1-ig-v1",
+      "destination": "https://app.endless-tales.com/go?v=rise&utm_source=instagram&utm_medium=organic&utm_campaign=organic-rise&utm_content=rise-e1-ig-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/rise-e1-yt-v1",
+      "destination": "https://app.endless-tales.com/go?v=rise&utm_source=youtube&utm_medium=organic&utm_campaign=organic-rise&utm_content=rise-e1-yt-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/miami-e1-tt-v1",
+      "destination": "https://app.endless-tales.com/go?v=miami&utm_source=tiktok&utm_medium=organic&utm_campaign=organic-miami&utm_content=miami-e1-tt-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/miami-e1-ig-v1",
+      "destination": "https://app.endless-tales.com/go?v=miami&utm_source=instagram&utm_medium=organic&utm_campaign=organic-miami&utm_content=miami-e1-ig-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/miami-e1-yt-v1",
+      "destination": "https://app.endless-tales.com/go?v=miami&utm_source=youtube&utm_medium=organic&utm_campaign=organic-miami&utm_content=miami-e1-yt-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/rerouted-e1-tt-v1",
+      "destination": "https://app.endless-tales.com/go?v=rerouted&utm_source=tiktok&utm_medium=organic&utm_campaign=organic-rerouted&utm_content=rerouted-e1-tt-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/rerouted-e1-ig-v1",
+      "destination": "https://app.endless-tales.com/go?v=rerouted&utm_source=instagram&utm_medium=organic&utm_campaign=organic-rerouted&utm_content=rerouted-e1-ig-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/rerouted-e1-yt-v1",
+      "destination": "https://app.endless-tales.com/go?v=rerouted&utm_source=youtube&utm_medium=organic&utm_campaign=organic-rerouted&utm_content=rerouted-e1-yt-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/home-e1-tt-v1",
+      "destination": "https://app.endless-tales.com/go?v=home&utm_source=tiktok&utm_medium=organic&utm_campaign=organic-home&utm_content=home-e1-tt-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/home-e1-ig-v1",
+      "destination": "https://app.endless-tales.com/go?v=home&utm_source=instagram&utm_medium=organic&utm_campaign=organic-home&utm_content=home-e1-ig-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/home-e1-yt-v1",
+      "destination": "https://app.endless-tales.com/go?v=home&utm_source=youtube&utm_medium=organic&utm_campaign=organic-home&utm_content=home-e1-yt-v1",
+      "permanent": false
+    },
+    {
+      "source": "/p/bio-tt",
+      "destination": "https://www.endless-tales.com/?utm_source=tiktok&utm_medium=organic&utm_campaign=organic-site&utm_content=bio-tt",
+      "permanent": false
+    },
+    {
+      "source": "/p/bio-ig",
+      "destination": "https://www.endless-tales.com/?utm_source=instagram&utm_medium=organic&utm_campaign=organic-site&utm_content=bio-ig",
+      "permanent": false
+    },
+    {
+      "source": "/p/bio-yt",
+      "destination": "https://www.endless-tales.com/?utm_source=youtube&utm_medium=organic&utm_campaign=organic-site&utm_content=bio-yt",
+      "permanent": false
+    },
+    {
       "source": "/((?!$|stories|assets/).*)",
       "has": [
         {

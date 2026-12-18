@@ -13,3 +13,4 @@ jobs:
           node-version: 22
       - run: node scripts/build.mjs --check
       - run: node --test tests/guard.test.mjs
+      - run: node --test tests/clips.test.mjs
