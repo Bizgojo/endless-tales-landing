@@ -21,6 +21,7 @@ CONF = json.load(open(os.path.join(HERE, '..', 'clips.json'), encoding='utf-8'))
 PLATFORM_CODE = {'tiktok': 'tt', 'instagram': 'ig', 'youtube': 'yt'}
 SITE = 'endless-tales.com'
 W, H, FPS = 1080, 1920, 30
+MAX_BYTES = 7_300_000   # under the Drive connector's ~7.5 MB per file
 BELLE_AT = 0.3      # Belle starts 0.3 s in (no sting in version B)
 TAIL = 0.8          # breath after the last word
 END_CARD = 4.0      # seconds
@@ -147,13 +148,22 @@ def render(slug, media, fonts, out):
             f"subtitles='{ass_path}':fontsdir='{fonts}',format=yuv420p[v]"
         )
         mp4 = f'{out}/{pid}.mp4'
-        subprocess.run([
-            'ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-t', f'{total:.3f}',
-            '-i', f'{media}/cover.jpg', '-i', wav, '-filter_complex', vf, '-map', '[v]', '-map', '1:a',
-            '-t', f'{total:.3f}', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
-            '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
-            '-movflags', '+faststart', mp4], check=True)
-        made.append({'post_id': pid, 'platform': platform, 'file': mp4, 'seconds': round(total, 2)})
+        # Size cap (Marc, Dec 18, 2026): the Google Drive connector takes about
+        # 7.5 MB per file, so keep every post at or under MAX_BYTES by
+        # stepping the quality down one notch at a time (CRF 20 -> 26 max).
+        for crf in range(20, 27):
+            subprocess.run([
+                'ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-t', f'{total:.3f}',
+                '-i', f'{media}/cover.jpg', '-i', wav, '-filter_complex', vf, '-map', '[v]', '-map', '1:a',
+                '-t', f'{total:.3f}', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf),
+                '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+                '-movflags', '+faststart', mp4], check=True)
+            if os.path.getsize(mp4) <= MAX_BYTES:
+                break
+        else:
+            raise SystemExit(f'{pid}: still over {MAX_BYTES} bytes at CRF 26')
+        made.append({'post_id': pid, 'platform': platform, 'file': mp4, 'seconds': round(total, 2),
+                     'crf': crf, 'bytes': os.path.getsize(mp4)})
     print(json.dumps(made))
 
 
