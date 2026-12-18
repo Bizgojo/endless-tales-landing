@@ -1,0 +1,38 @@
+{
+  "_rule": "ORGANIC-CLIPS-001 (CANON-99 item 217, approved by Marc Dec 18, 2026). One post per series: Episode 1 opening. Hook line = the episode's description (Marc may override at M3). Version B (voice only: Belle's piece + the voice lines, no sting, no music) until the music licence is known.",
+  "audio_base": "https://vmyhlfeouzslixtkmddy.supabase.co/storage/v1/object/public/audio/asc3",
+  "platforms": ["tiktok", "instagram", "youtube"],
+  "end_card": ["Episodes 1 and 2 free", "no card"],
+  "clips": [
+    {
+      "slug": "widow", "go": "widow", "story_id": "3b4509ba-b4f3-4e21-a5e4-27b589ca307c",
+      "series": "The Widow Who Watched", "episode_title": "The Toast",
+      "hook": "Declared dead, she hides at her own funeral to watch her husband.",
+      "cover": "cover_1793921101304.jpg", "version": 1
+    },
+    {
+      "slug": "rise", "go": "rise", "story_id": "92587140-6371-4bed-875c-548fdbb9abc7",
+      "series": "Second Rise", "episode_title": "The Order",
+      "hook": "Her ex buys her failing bakery, then orders a cake for his fiancée.",
+      "cover": "cover_1793993579328.jpg", "version": 1
+    },
+    {
+      "slug": "miami", "go": "miami", "story_id": "9d8f6c00-fbe1-4919-85bd-86a085f45e71",
+      "series": "Weekend Wife in Miami", "episode_title": "Triple Pay",
+      "hook": "Triple pay to play her boss's wife for one weekend in Miami.",
+      "cover": "cover_1793993787719.jpg", "version": 1
+    },
+    {
+      "slug": "rerouted", "go": "rerouted", "story_id": "9b2a779d-282e-48b0-867b-6315bfefe707",
+      "series": "Rerouted", "episode_title": "The Left Turn",
+      "hook": "A night driver's GPS starts speaking in his dead wife's voice.",
+      "cover": "cover_1793993392970.jpg", "version": 1
+    },
+    {
+      "slug": "home", "go": "home", "story_id": "b189941d-0e1e-46d5-a42d-ede1600b325b",
+      "series": "Don't Go Home", "episode_title": "Don’t Go Home",
+      "hook": "A night nurse gets texts from her own number. Tonight: don't go home.",
+      "cover": "cover_1793923036374.jpg", "version": 1
+    }
+  ]
+}
