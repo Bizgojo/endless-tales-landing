@@ -8,7 +8,7 @@ const series = JSON.parse(readFileSync(new URL('data/series.json', root), 'utf8'
 const NAME = { tiktok: 'TikTok', instagram: 'Instagram Reels', youtube: 'YouTube Shorts' };
 const links = postLinks();
 const out = ['# Posts: Episode 1 openings (ORGANIC-CLIPS-001)', '',
-  'Marc posts these himself. Nothing is posted until the music question is settled (these are version B: voice only, no music) and Marc approves each video on his phone.', '',
+  'Marc posts these himself. Nothing is posted until (1) coins are live (Dec 22), (2) the music question is settled (these are version B, voice only, which Marc says may be posted), and (3) Marc gives the word. Style locked Dec 18, 2026 (M3 approved).', '',
   '**The /p/ links work only once the website is live** (PR #4 and this clips PR merged into main, on Marc\'s word only). Test one on your phone before the first post.', '',
   '**Every post, every platform:** turn on the platform\'s AI-generated content label (Marc, Dec 18, 2026). The voices are AI voices.', '',
   '**Bio links** (one per platform):', ''];
