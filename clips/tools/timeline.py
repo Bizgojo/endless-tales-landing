@@ -158,7 +158,10 @@ def find_in(hay, needle, start_s, window_s, rate):
     return start_s + i / rate, float(score[i])
 
 
-def main(slug, media, script_path, ann_path):
+def main(slug, media, script_path, ann_path, story_seconds=None, out_name='timeline.json'):
+    global STORY_SECONDS
+    if story_seconds:
+        STORY_SECONDS = float(story_seconds)
     script = open(script_path, encoding='utf-8').read()
     announcement = open(ann_path, encoding='utf-8').read().strip()
     items = parse_items(script)
@@ -235,11 +238,11 @@ def main(slug, media, script_path, ann_path):
             'new_pronunciations': al.added,
         },
     }
-    json.dump(out, open(f'{media}/timeline.json', 'w'), indent=1, ensure_ascii=False)
+    json.dump(out, open(f'{media}/{out_name}', 'w'), indent=1, ensure_ascii=False)
     c = out['check']
     print(json.dumps({'slug': slug, 'belle': out['belle']['start'], 'belle_end': out['belle']['end'], 'story': out['story']['start'],
                       'cut': out['cut'], 'lines': len(lines), **c}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:7])
