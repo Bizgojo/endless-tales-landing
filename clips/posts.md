@@ -1,6 +1,6 @@
 # Posts: Episode 1 openings (ORGANIC-CLIPS-001)
 
-Marc posts these himself. Nothing is posted until (1) coins are live (Dec 22), (2) the music question is settled (these are version B, voice only, which Marc says may be posted), and (3) Marc gives the word. Style locked Dec 18, 2026 (M3 approved).
+Marc posts these himself. Nothing is posted until (1) coins are live (MET: live since Dec 21, first real sale Dec 22), (2) the music question is settled (these are version B, voice only, which Marc says may be posted), and (3) Marc gives the word. Style locked Dec 18, 2026 (M3 approved).
 
 **The /p/ links work only once the website is live** (PR #4 and this clips PR merged into main, on Marc's word only). Test one on your phone before the first post.
 
