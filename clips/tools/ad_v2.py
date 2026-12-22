@@ -46,6 +46,44 @@ ENDINGS = {
 }
 
 
+# TEST3-AD-003 (Marc, Dec 22, 2026): caption screens set by hand at phrase
+# breaks, so no screen reads as broken grammar on its own (v2 showed
+# "you is going to"). Each screen is the exact spoken words, in order; the
+# build fails if they don't match the audio's words.
+SCREENS = {
+    'connor': [
+        'My new boss offered me', 'triple pay', 'if I pretend to be his wife', 'for one weekend in Miami.',
+        'So when Connor Reed', 'called me into his office', 'on a Thursday afternoon,', 'nine days after',
+        'he became my boss,', 'I assumed', 'I was getting fired.',
+        'You wanted to see me,', 'Mister Reed?',
+        'Close the door.', 'Sit down.', 'And call me Connor,',
+        'because what I am | about to say', 'to you is going to | sound insane…',
+    ],
+}
+
+
+def planned(ending):
+    plan = SCREENS[ending]
+
+    def split(ws):
+        out, i = [], 0
+        for screen in plan:
+            # " | " marks a hand-set line break inside the screen.
+            toks = screen.split()
+            words = [t for t in toks if t != '|']
+            breaks = {sum(1 for t in toks[:j] if t != '|') - 1 for j, t in enumerate(toks) if t == '|'}
+            n = len(words)
+            got = ' '.join(w['w'] for w in ws[i:i + n])
+            if got != ' '.join(words):
+                raise SystemExit(f'caption plan mismatch: planned "{screen}" but audio words are "{got}"')
+            out.append([dict(w, br=(k in breaks)) for k, w in enumerate(ws[i:i + n])])
+            i += n
+        if i != len(ws):
+            raise SystemExit(f'caption plan covers {i} of {len(ws)} words')
+        return out
+    return split
+
+
 def decode(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '2', '-ar', str(RATE), '-f', 's16le', '-'],
                          capture_output=True, check=True).stdout
@@ -113,7 +151,7 @@ def longest_gap(wav, until):
     return best / 100
 
 
-def main(media, fonts, out, ending='connor', version='2'):
+def main(media, fonts, out, ending='connor', version='2', captions='auto'):
     tl = json.load(open(f'{media}/timeline_ad.json', encoding='utf-8'))
     audio, words, last_end = build(media, tl, ending)
     card_start = round(last_end - CARD_EARLY, 3)
@@ -135,7 +173,8 @@ def main(media, fonts, out, ending='connor', version='2'):
     for fmt, (W, H) in FORMATS.items():
         name = f'miami-t3-ad-v{version}-{fmt}'
         ass_path = f'{out}/{name}.ass'
-        open(ass_path, 'w', encoding='utf-8').write(ass_for(fmt, words, 0.0, card_start, total))
+        open(ass_path, 'w', encoding='utf-8').write(ass_for(fmt, words, 0.0, card_start, total,
+                                                        planned(ending) if captions == 'plan' else None))
         cw = 520 if fmt == '1x1' else 900
         cy = 470 if fmt == '1x1' else 740
         zoom = f'{cw}*(1+0.05*t/{card_start:.3f})'
@@ -158,4 +197,4 @@ def main(media, fonts, out, ending='connor', version='2'):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:7])

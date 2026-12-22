@@ -41,7 +41,7 @@ def words_and_span(tl):
     return lines, words, start, words[-1]['t1'] + TAIL
 
 
-def ass_for(fmt, words, shift, main_len, total):
+def ass_for(fmt, words, shift, main_len, total, screens=None):
     W, H = FORMATS[fmt]
     square = fmt == '1x1'
     cap_size, cap_mv = (64, 70) if square else (78, 400)
@@ -61,10 +61,15 @@ def ass_for(fmt, words, shift, main_len, total):
         f'Dialogue: 1,{ts(0)},{ts(main_len)},Top,,0,0,0,,{SERIES} · EPISODE 1',
     ]
     ws = [dict(w, t0=w['t0'] - shift, t1=w['t1'] - shift) for w in words]
-    for g in groups(ws):
+    gs = screens(ws) if screens else groups(ws)
+    for k, g in enumerate(gs):
+        nxt = gs[k + 1][0]['t0'] if k + 1 < len(gs) else None
         for i, w in enumerate(g):
             end = g[i + 1]['t0'] if i + 1 < len(g) else max(w['t1'], w['t0'] + 0.25)
-            text = ' '.join((f'{{\\c{ORANGE}}}{esc(x["w"])}{{\\c{WHITE}}}' if j == i else esc(x['w'])) for j, x in enumerate(g))
+            if nxt is not None:
+                end = min(end, nxt)      # never two caption screens at once
+            text = ' '.join((f'{{\\c{ORANGE}}}{esc(x["w"])}{{\\c{WHITE}}}' if j == i else esc(x['w']))
+                            + ('\\N' if x.get('br') else '') for j, x in enumerate(g)).replace('\\N ', '\\N')
             out.append(f'Dialogue: 0,{ts(w["t0"])},{ts(end)},Cap,,0,0,0,,{text}')
     cy = H // 2
     gap = 90 if square else 110
