@@ -154,11 +154,11 @@ test('Reader: Episodes 1-2 only, text matches the database checksum', () => {
   assert.equal(u.searchParams.get('returnTo'), '/series/78882d57-fd50-4095-99ab-0a577472eb9a');
 });
 
-test('vercel.json: www keeps /, /stories and /assets; everything else still goes to the app', () => {
+test('vercel.json: www keeps /, /stories, /assets, robots.txt and sitemap.xml; everything else still goes to the app', () => {
   const v = JSON.parse(read('vercel.json'));
   const rules = v.redirects.filter((r) => r.destination.startsWith('https://app.endless-tales.com'));
   assert.equal(rules.length, 2);
-  for (const r of rules) assert.equal(r.source, '/((?!$|stories|assets/).*)');
+  for (const r of rules) assert.equal(r.source, '/((?!$|stories|assets/|robots\\.txt$|sitemap\\.xml$).*)');
   const apex = v.redirects.find((r) => r.has && r.has[0].value === 'endless-tales.com');
   assert.equal(apex.destination, 'https://www.endless-tales.com/$1', 'endless-tales.com keeps going to www');
 });
@@ -238,4 +238,54 @@ test('Contact address is marc@endless-tales.com on every page, no placeholder', 
     const mails = hrefs(s).filter((h) => h.href.startsWith('mailto:')).map((h) => h.href);
     assert.deepEqual(mails, ['mailto:marc@endless-tales.com'], `${p}: one Contact link to marc@endless-tales.com`);
   }
+});
+
+// SEARCH-BASICS-001 (Marc, Dec 25, 2026): search engines get real files, one
+// clean address per page, and structured data that only repeats the page.
+const SITE = 'https://www.endless-tales.com';
+const pageUrl = (p) => `${SITE}/${p.replace(/index\.html$/, '')}`;
+
+test('Search files stay on www; every other path still goes to the app', () => {
+  const rules = JSON.parse(read('vercel.json')).redirects.filter((r) => r.destination.startsWith('https://app.'));
+  assert.equal(rules.length, 2);
+  for (const r of rules) {
+    const re = new RegExp(`^${r.source}$`);
+    for (const stay of ['/', '/stories/', '/stories/rerouted/', '/assets/site.css', '/robots.txt', '/sitemap.xml'])
+      assert.ok(!re.test(stay), `${stay} must stay on www`);
+    for (const go of ['/go', '/signup', '/signin', '/home', '/terms.html', '/podcast.xml', '/admin-waitlist.html', '/data/series.json', '/robots.txt.bak', '/robotsxtxt', '/sitemap.xml/x'])
+      assert.ok(re.test(go), `${go} must still go to the app`);
+  }
+});
+
+test('robots.txt allows crawlers and names the sitemap; sitemap lists exactly the public pages', () => {
+  const robots = read('robots.txt');
+  assert.match(robots, /^User-agent: \*\nAllow: \/$/m);
+  assert.ok(!/^Disallow/m.test(robots));
+  assert.ok(robots.includes(`Sitemap: ${SITE}/sitemap.xml`));
+  const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual([...locs].sort(), PAGES.map(pageUrl).sort());
+});
+
+test('Every page has one canonical address on www, with no tracking tags', () => {
+  for (const p of PAGES) {
+    const c = [...read(p).matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((m) => m[1]);
+    assert.deepEqual(c, [pageUrl(p)], p);
+  }
+});
+
+test('Structured data: only facts shown on the page; no ratings, reviews or awards', () => {
+  const ld = (p) => [...read(p).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const home = ld('index.html');
+  assert.equal(home.length, 1);
+  assert.equal(home[0]['@type'], 'Organization');
+  for (const s of data.series.filter((x) => data.go_live_list.includes(x.go))) {
+    const p = `stories/${s.slug}/index.html`;
+    const [d, ...more] = ld(p);
+    assert.equal(more.length, 0, p);
+    assert.equal(d['@type'], 'RadioSeries');
+    assert.equal(d.url, pageUrl(p));
+    const shown = text(read(p)).replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+    for (const v of [d.name, d.description, d.genre, d.author.name, String(d.numberOfEpisodes)]) assert.ok(shown.includes(v), `${p}: "${v}" is not on the page`);
+  }
+  for (const p of PAGES) assert.ok(!/aggregateRating|"review|"award|interactionStatistic/i.test(read(p)), p);
 });

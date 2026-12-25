@@ -1,6 +1,6 @@
 // Builds the website from data/series.json:
 //   index.html, stories/index.html, stories/<slug>/index.html,
-//   assets/reader/<go>.json
+//   assets/reader/<go>.json, sitemap.xml
 // Run: node scripts/build.mjs          (writes files)
 //      node scripts/build.mjs --check  (fails if any file is out of date)
 // No dependencies. Copy follows Marc's approved home page design (Dec 15, 2026).
@@ -22,10 +22,17 @@ const pageSeries = data.series.filter((s) =>
   data.go_live_list.includes(s.go) && (!usesMarks || s.cliffhanger_marked === true));
 const featured = pageSeries.filter((s) => s.featured);
 
+// SEARCH-BASICS-001: one public address for the site, used by canonical tags,
+// structured data and sitemap.xml. Never carries tracking tags.
+const SITE = 'https://www.endless-tales.com';
+const ORG = { '@type': 'Organization', name: 'Endless Tales', url: `${SITE}/` };
+// Structured data: only facts already shown on the page. No ratings or reviews.
+const jsonLd = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>\n`;
+
 const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.5-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>';
 const PLAY_LABEL = 'Play Episode 1 · Free · no sign-up to start';
 
-function head({ title, description, url, depth }) {
+function head({ title, description, url, depth, ld }) {
   const up = '../'.repeat(depth);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -34,6 +41,7 @@ function head({ title, description, url, depth }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${html(title)}</title>
 <meta name="description" content="${html(description)}">
+<link rel="canonical" href="${url}">
 <meta property="og:title" content="${html(title)}">
 <meta property="og:description" content="${html(description)}">
 <meta property="og:image" content="${APP}/images/og-share.png">
@@ -45,7 +53,7 @@ function head({ title, description, url, depth }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-</head>
+${ld ? jsonLd(ld) : ''}</head>
 <body>
 
 <nav class="nav">
@@ -110,8 +118,9 @@ function homePage() {
   return head({
     title: 'Endless Tales — Press play. Get lost in a story.',
     description: 'Full-cast audio drama. Episodes 1 and 2 of every series are free. No card to sign up.',
-    url: 'https://www.endless-tales.com/',
+    url: `${SITE}/`,
     depth: 0,
+    ld: { ...ORG, email: CONTACT },
   }) + `
 <header class="hero">
   <div class="wrap hero-in">
@@ -252,7 +261,7 @@ function allSeriesPage() {
   return head({
     title: 'All series — Endless Tales',
     description: 'Every series: Episodes 1 and 2 free. No card to sign up.',
-    url: 'https://www.endless-tales.com/stories/',
+    url: `${SITE}/stories/`,
     depth: 1,
   }) + `
 <section>
@@ -275,8 +284,19 @@ function seriesPage(s) {
   return head({
     title: `${s.title} — Endless Tales`,
     description: `${s.hook} ${s.genre} audio drama, ${s.episodes_published} episodes. Episodes 1 and 2 free.`,
-    url: `https://www.endless-tales.com/stories/${s.slug}/`,
+    url: `${SITE}/stories/${s.slug}/`,
     depth: 2,
+    ld: {
+      '@type': 'RadioSeries',
+      name: s.title,
+      description: s.hook,
+      url: `${SITE}/stories/${s.slug}/`,
+      image: s.cover,
+      genre: s.genre,
+      numberOfEpisodes: s.episodes_published,
+      author: { '@type': 'Person', name: s.author },
+      publisher: ORG,
+    },
   }) + `
 <section>
   <div class="wrap">
@@ -313,7 +333,17 @@ function readerJson(s) {
   return JSON.stringify({ series: s.title, author: s.author, episodes }) + '\n';
 }
 
+function sitemap() {
+  const urls = ['/', '/stories/', ...pageSeries.map((s) => `/stories/${s.slug}/`)];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
+</urlset>
+`;
+}
+
 const out = new Map();
+out.set('sitemap.xml', sitemap());
 out.set('index.html', homePage());
 out.set('stories/index.html', allSeriesPage());
 for (const s of pageSeries) out.set(`stories/${s.slug}/index.html`, seriesPage(s));

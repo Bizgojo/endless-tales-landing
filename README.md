@@ -10,7 +10,8 @@ The public website, www.endless-tales.com (Vercel). **`main` is live.** Changes 
 - `scripts/links.mjs` — the one place tagged links are made (ORGANIC-TAGS-001).
 - `scripts/make-link.mjs` — tagged `/go` link for a post: `node scripts/make-link.mjs tiktok widow 2027-01-25-tt-widow-01`. Record each in `docs/link-register.csv`.
 - `tests/guard.test.mjs` — guard tests; also run on every pull request (`.github/workflows/guard.yml`).
-- `vercel.json` — `/`, `/stories/` and `/assets/` stay on www; every other path redirects to app.endless-tales.com; endless-tales.com redirects to www.
+- `robots.txt`, `sitemap.xml` (built) — for search engines (SEARCH-BASICS-001).
+- `vercel.json` — `/`, `/stories/`, `/assets/`, `/robots.txt` and `/sitemap.xml` stay on www; every other path redirects to app.endless-tales.com; endless-tales.com redirects to www.
 - Older files kept as they were: `privacy.html`, `terms.html` (no longer linked; the footer links the app's own pages), `podcast.xml`, `admin-waitlist.html`, `supabase/`.
 
 ## Check before a pull request
