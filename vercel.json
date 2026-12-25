@@ -18,7 +18,7 @@
       "permanent": true
     },
     {
-      "source": "/((?!$).*)",
+      "source": "/((?!$|stories|assets/).*)",
       "has": [
         {
           "type": "host",
@@ -29,7 +29,7 @@
       "permanent": true
     },
     {
-      "source": "/((?!$).*)",
+      "source": "/((?!$|stories|assets/).*)",
       "destination": "https://app.endless-tales.com/$1",
       "permanent": true
     }
