@@ -212,7 +212,7 @@ ${data.packs.map(packCard).join('\n')}
     <p class="pack-note">Tap any pack to sign up free. You choose your pack in the app when you reach Episode 3.</p>
     <ul class="coin-promises">
       <li>The price of an episode never changes mid-story.</li>
-      <li>Automatic unlock is asked once, at your first purchase, and you can turn it off.</li>
+      <li>Automatic unlock stays off unless you say yes, and you can turn it off any time.</li>
       <li>Every unlock shows the coins it used.</li>
       <li>Coins are never bought automatically.</li>
     </ul>
@@ -241,7 +241,7 @@ ${data.packs.map(packCard).join('\n')}
       </details>
       <details class="faq-item">
         <summary>How do coins work?</summary>
-        <p>Episodes 1 and 2 are free. Each episode after that costs 3 coins. Coins you buy never expire, and the price of an episode never changes mid-story. Automatic unlock is asked once, at your first purchase, and you can turn it off. Every unlock shows the coins it used, and coins are never bought automatically.</p>
+        <p>Episodes 1 and 2 are free. Each episode after that costs 3 coins. Coins you buy never expire, and the price of an episode never changes mid-story. Automatic unlock stays off unless you say yes, and you can turn it off any time. Every unlock shows the coins it used, and coins are never bought automatically.</p>
       </details>
     </div>
   </div>
