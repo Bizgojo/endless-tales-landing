@@ -289,3 +289,10 @@ test('Structured data: only facts shown on the page; no ratings, reviews or awar
   }
   for (const p of PAGES) assert.ok(!/aggregateRating|"review|"award|interactionStatistic/i.test(read(p)), p);
 });
+
+// AUTO-UNLOCK-WORDING-001 (Marc, Dec 25, 2026): say only what the app does today.
+test('Automatic unlock wording is true: off unless the listener says yes', () => {
+  const home = text(read('index.html'));
+  assert.equal(home.split('Automatic unlock stays off unless you say yes, and you can turn it off any time.').length - 1, 2);
+  for (const p of PAGES) assert.ok(!/asked once|at your first purchase/i.test(text(read(p))), p);
+});
