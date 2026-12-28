@@ -1,4 +1,4 @@
-"""ORGANIC-CLIPS-001 (CANON-99 item 217): find where a piece of audio sits
+"""ORGANIC-CLIPS-001 (approved by Marc Dec 18, 2026; not yet filed in canon): find where a piece of audio sits
 inside the episode's final mix, by cross-correlating the waveforms.
 
 Usage: python locate.py <final_mix.mp3> <piece.mp3> [search_seconds]

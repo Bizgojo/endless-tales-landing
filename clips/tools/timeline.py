@@ -1,4 +1,4 @@
-"""ORGANIC-CLIPS-001 (CANON-99 item 217): build the timeline of one clip.
+"""ORGANIC-CLIPS-001 (approved by Marc Dec 18, 2026; not yet filed in canon): build the timeline of one clip.
 
 Usage: python timeline.py <slug> <media_dir> <script.txt> <announcement.txt>
 Reads (already downloaded by fetch.py, read-only sources):

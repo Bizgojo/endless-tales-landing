@@ -1,4 +1,4 @@
-"""ORGANIC-CLIPS-001 (CANON-99 item 217): render one post per platform.
+"""ORGANIC-CLIPS-001 (approved by Marc Dec 18, 2026; not yet filed in canon): render one post per platform.
 
 Usage: python render.py <slug> <media_dir> <fonts_dir> <out_dir>
 Needs <media_dir>/timeline.json (timeline.py) and the files fetch.py got.

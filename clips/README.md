@@ -1,4 +1,4 @@
-# Clips — ORGANIC-CLIPS-001 (CANON-99 item 217)
+# Clips — ORGANIC-CLIPS-001 (approved by Marc Dec 18, 2026; not yet filed in canon)
 
 Free vertical posts (TikTok, Instagram Reels, YouTube Shorts) made from each
 Episode 1 opening. Approved by Marc, Dec 18, 2026. Marc posts them himself;
