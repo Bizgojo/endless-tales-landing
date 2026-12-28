@@ -59,7 +59,34 @@ SCREENS = {
         'Close the door.', 'Sit down.', 'And call me Connor,',
         'because what I am | about to say', 'to you is going to | sound insane…',
     ],
+    # TEST3-AD-004 (Marc, Dec 28, 2026): the parked "money" ending, as its own ad.
+    'money': [
+        'My new boss offered me', 'triple pay', 'if I pretend to be his wife', 'for one weekend in Miami.',
+        'But the hospital', 'does not take | fiscal responsibility', 'as a down payment.',
+        'And my mother needed', 'a new valve in her heart,', "and the surgeon's office", 'needed eighty thousand dollars,',
+        'and my savings account | had exactly', 'four thousand | one hundred and twelve', 'dollars in it…',
+    ],
 }
+
+# TEST3-AD-005 (Marc, Dec 28, 2026): optional large hook line on screen for the
+# first 2 s (the spoken hook and its captions play as usual underneath).
+HOOK_SECONDS = 2.0
+
+
+def add_hook(ass_text, fmt, hook):
+    W, H = FORMATS[fmt]
+    size, y = (76, 300) if fmt == '1x1' else (96, 560)
+    style = (f'Style: HookBig,Inter ExtraBold,{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,'
+             f'-1,0,0,0,100,100,0,0,3,26,0,5,70,70,0,1\n')
+    assert '\n\n[Events]' in ass_text
+    ass_text = ass_text.replace('\n\n[Events]', '\n' + style + '\n[Events]', 1)
+    from ad import ts, esc
+    # Hand-set breaks: " || " breaks in every format, " | " only in 9:16.
+    parts = [[w.strip() for w in half.split(' | ')] for half in hook.split(' || ')]
+    lines = [w for half in parts for w in half] if fmt == '9x16' else [' '.join(half) for half in parts]
+    body = '\\N'.join(esc(l) for l in lines)
+    ev = f'Dialogue: 3,{ts(0)},{ts(HOOK_SECONDS)},HookBig,,0,0,0,,{{\\pos({W // 2},{y})\\fad(0,250)}}{body}\n'
+    return ass_text + ev
 
 
 def planned(ending):
@@ -151,7 +178,7 @@ def longest_gap(wav, until):
     return best / 100
 
 
-def main(media, fonts, out, ending='connor', version='2', captions='auto'):
+def main(media, fonts, out, ending='connor', version='2', captions='auto', name_base=None, hook=None):
     tl = json.load(open(f'{media}/timeline_ad.json', encoding='utf-8'))
     audio, words, last_end = build(media, tl, ending)
     card_start = round(last_end - CARD_EARLY, 3)
@@ -171,10 +198,12 @@ def main(media, fonts, out, ending='connor', version='2', captions='auto'):
     report = {'ending': ending, 'last_line_ends': round(last_end, 2), 'card_start': card_start, 'total': total,
               'longest_gap_before_card': longest_gap(wav, card_start), 'files': []}
     for fmt, (W, H) in FORMATS.items():
-        name = f'miami-t3-ad-v{version}-{fmt}'
+        name = f'{name_base or "miami-t3-ad-v" + version}-{fmt}'
         ass_path = f'{out}/{name}.ass'
-        open(ass_path, 'w', encoding='utf-8').write(ass_for(fmt, words, 0.0, card_start, total,
-                                                        planned(ending) if captions == 'plan' else None))
+        text = ass_for(fmt, words, 0.0, card_start, total, planned(ending) if captions == 'plan' else None)
+        if hook:
+            text = add_hook(text, fmt, hook)
+        open(ass_path, 'w', encoding='utf-8').write(text)
         cw = 520 if fmt == '1x1' else 900
         cy = 470 if fmt == '1x1' else 740
         zoom = f'{cw}*(1+0.05*t/{card_start:.3f})'
@@ -197,4 +226,4 @@ def main(media, fonts, out, ending='connor', version='2', captions='auto'):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:7])
+    main(*sys.argv[1:9])
