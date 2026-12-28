@@ -178,7 +178,12 @@ def longest_gap(wav, until):
     return best / 100
 
 
-def main(media, fonts, out, ending='connor', version='2', captions='auto', name_base=None, hook=None):
+def main(media, fonts, out, ending='connor', version='2', captions='auto', name_base=None, hook=None, card=None):
+    # TEST3-AD-006 (Marc, Dec 28, 2026, 2:57 PM ET): end card text can be set, e.g. no price:
+    # "Episodes 1–2 free.|Start free|Endless Tales".
+    if card:
+        import ad
+        ad.CARD = card.split('|')
     tl = json.load(open(f'{media}/timeline_ad.json', encoding='utf-8'))
     audio, words, last_end = build(media, tl, ending)
     card_start = round(last_end - CARD_EARLY, 3)
@@ -226,4 +231,4 @@ def main(media, fonts, out, ending='connor', version='2', captions='auto', name_
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:9])
+    main(*sys.argv[1:10])
