@@ -43,6 +43,9 @@ ENDINGS = {
     # in her heart, and the surgeon's office needed eighty thousand dollars, and
     # my savings account had exactly four thousand one hundred and twelve dollars in it"
     'money': [(1, 0, None), (5, 0, 'it,')],
+    # TEST3-AD-007 (Marc, Dec 28, 2026, 8:22 PM ET): money stakes, then Episode 1's own cliffhanger:
+    # DIANE: "Tomorrow at sunset, you and Connor are going to renew yours with us. ... In front of everyone."
+    'money3': [(1, 0, None), (5, 0, 'it,'), (78, 45, 'us.'), (78, 63, 'everyone.')],
 }
 
 
@@ -65,6 +68,13 @@ SCREENS = {
         'But the hospital', 'does not take | fiscal responsibility', 'as a down payment.',
         'And my mother needed', 'a new valve in her heart,', "and the surgeon's office", 'needed eighty thousand dollars,',
         'and my savings account | had exactly', 'four thousand | one hundred and twelve', 'dollars in it…',
+    ],
+    'money3': [
+        'My new boss offered me', 'triple pay', 'if I pretend to be his wife', 'for one weekend in Miami.',
+        'But the hospital', 'does not take | fiscal responsibility', 'as a down payment.',
+        'And my mother needed', 'a new valve in her heart,', "and the surgeon's office", 'needed eighty thousand dollars,',
+        'and my savings account | had exactly', 'four thousand | one hundred and twelve', 'dollars in it,',
+        'Tomorrow at sunset,', 'you and Connor are going to | renew yours with us.', 'In front of everyone.',
     ],
 }
 
@@ -189,7 +199,8 @@ def main(media, fonts, out, ending='connor', version='2', captions='auto', name_
     card_start = round(last_end - CARD_EARLY, 3)
     total = round(card_start + CARD, 3)
     # The cut word ends mid-sentence: show it with an ellipsis, not the comma.
-    words[-1]['w'] = words[-1]['w'].rstrip(',') + '…'
+    if words[-1]['w'].endswith(','):
+        words[-1]['w'] = words[-1]['w'][:-1] + '…'
     os.makedirs(out, exist_ok=True)
     pre = f'{media}/ad_v{version}_raw.wav'
     wav = f'{media}/ad_v{version}_voice.wav'
