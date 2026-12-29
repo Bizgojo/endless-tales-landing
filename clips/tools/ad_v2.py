@@ -46,6 +46,9 @@ ENDINGS = {
     # TEST3-AD-007 (Marc, Dec 28, 2026, 8:22 PM ET): money stakes, then Episode 1's own cliffhanger:
     # DIANE: "Tomorrow at sunset, you and Connor are going to renew yours with us. ... In front of everyone."
     'money3': [(1, 0, None), (5, 0, 'it,'), (78, 45, 'us.'), (78, 63, 'everyone.')],
+    # TEST3-AD-008 (Marc, Dec 28, 2026, 8:40 PM ET): as money3, but without the hospital sentence and with
+    # Diane's first sentence ("Robert and I renewed our vows on this beach.") so "yours" is clear.
+    'money4': [(1, 0, None), (5, 12, 'it,'), (78, 0, 'beach.'), (78, 45, 'us.'), (78, 63, 'everyone.')],
 }
 
 
@@ -74,6 +77,13 @@ SCREENS = {
         'But the hospital', 'does not take | fiscal responsibility', 'as a down payment.',
         'And my mother needed', 'a new valve in her heart,', "and the surgeon's office", 'needed eighty thousand dollars,',
         'and my savings account | had exactly', 'four thousand | one hundred and twelve', 'dollars in it,',
+        'Tomorrow at sunset,', 'you and Connor are going to | renew yours with us.', 'In front of everyone.',
+    ],
+    'money4': [
+        'My new boss offered me', 'triple pay', 'if I pretend to be his wife', 'for one weekend in Miami.',
+        'And my mother needed', 'a new valve in her heart,', "and the surgeon's office", 'needed eighty thousand dollars,',
+        'and my savings account | had exactly', 'four thousand | one hundred and twelve', 'dollars in it,',
+        'Robert and I | renewed our vows', 'on this beach.',
         'Tomorrow at sunset,', 'you and Connor are going to | renew yours with us.', 'In front of everyone.',
     ],
 }
