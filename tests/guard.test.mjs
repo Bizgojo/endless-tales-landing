@@ -156,7 +156,8 @@ test('Reader: Episodes 1-2 only, text matches the database checksum', () => {
 
 test('vercel.json: www keeps /, /stories and /assets; everything else still goes to the app', () => {
   const v = JSON.parse(read('vercel.json'));
-  const rules = v.redirects.filter((r) => r.destination.startsWith('https://app.endless-tales.com'));
+  // ORGANIC-CLIPS-001: /p/<post id> short links are checked in tests/clips.test.mjs.
+  const rules = v.redirects.filter((r) => r.destination.startsWith('https://app.endless-tales.com') && !r.source.startsWith('/p/'));
   assert.equal(rules.length, 2);
   for (const r of rules) assert.equal(r.source, '/((?!$|stories|assets/).*)');
   const apex = v.redirects.find((r) => r.has && r.has[0].value === 'endless-tales.com');
